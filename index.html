@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="nl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WK 2026 — Speelagenda (Nederlandse tijd)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+ :root{--paper:#f3efe4;--ink:#191815;--muted:#6f6a5e;--line:#d9d2c2;--card:#fbf9f3;
+  --green:#0c6b52;--green-d:#084d3b;--oranje:#ef6f0c;--be:#b8002e;--cw:#0a4ea3;--accent:#c5341f;--pac:#1f6f8b;--us:#3b3f8f;--ca:#d52b1e;--fr:#1457c8;--es:#9a6f00;--en:#6d1f2b;}
+ *{box-sizing:border-box;} html,body{margin:0;padding:0;}
+ body{background:var(--paper);color:var(--ink);font-family:"Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.4;}
+ .wrap{max-width:900px;margin:0 auto;padding:34px 22px 80px;}
+ .mast{border-bottom:4px solid var(--ink);padding-bottom:18px;}
+ .kicker{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--green-d);font-weight:700;}
+ h1{font-family:"Anton",sans-serif;font-weight:400;line-height:.92;font-size:clamp(44px,11vw,92px);margin:6px 0 4px;text-transform:uppercase;}
+ h1 .yr{color:var(--accent);}
+ .sub{font-size:15px;color:var(--muted);max-width:62ch;} .sub b{color:var(--ink);}
+ .legend{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:18px 0 6px;font-size:12.5px;color:var(--muted);}
+ .legend .note{flex-basis:100%;font-size:12px;color:var(--muted);border-left:3px solid var(--green);padding:6px 10px;background:#efe9da;border-radius:0 6px 6px 0;margin-top:6px;}
+ .legend .note.pac{border-left-color:var(--pac);}
+ .day{margin-top:30px;}
+ .day-head{display:flex;align-items:flex-end;gap:14px;border-bottom:2px solid var(--ink);padding:8px 0 8px;position:sticky;top:0;background:linear-gradient(var(--paper) 78%,transparent);z-index:2;flex-wrap:wrap;}
+ .date-block{display:flex;align-items:baseline;gap:10px;}
+ .dnum{font-family:"Anton",sans-serif;font-size:46px;line-height:.8;}
+ .dmeta{display:flex;flex-direction:column;line-height:1.05;}
+ .wd{font-weight:800;font-size:17px;text-transform:uppercase;letter-spacing:.04em;}
+ .mon{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;}
+ .chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto;}
+ .chip{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:20px;color:#fff;white-space:nowrap;}
+ .chip-groep{background:var(--green);} .chip-r32{background:#6b4ea3;} .chip-r16{background:#9a3bbf;}
+ .chip-qf{background:#c5341f;} .chip-sf{background:#b8002e;} .chip-bronze{background:#a06a16;} .chip-final{background:#111;border:1px solid var(--accent);}
+ .count{font-size:11px;color:var(--muted);flex-basis:100%;text-align:right;margin-top:-2px;}
+ .matches{margin-top:6px;}
+ .match{display:grid;grid-template-columns:96px 1fr;gap:4px 14px;padding:11px 12px;border-bottom:1px solid var(--line);align-items:start;border-radius:7px;}
+ .match:hover{background:var(--card);}
+ .time{grid-row:1 / span 2;display:flex;flex-direction:column;gap:2px;padding-top:1px;}
+ .time .nl{font-family:"Anton",sans-serif;font-size:23px;color:var(--green-d);}
+ .time .vanc{font-size:10.5px;font-weight:700;color:var(--pac);line-height:1.15;}
+ .teams{font-size:16.5px;font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+ .vs{color:var(--muted);font-weight:400;}
+ .meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:12.5px;color:var(--muted);}
+ .label{font-weight:600;} .label.phase-groep{color:var(--green-d);} .label.phase-final{color:var(--accent);font-weight:800;} .label.phase-bronze{color:#a06a16;}
+ .city::before{content:"·";margin-right:10px;color:var(--line);}
+ .flag{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:2px 7px;border-radius:4px;color:#fff;}
+ .flag-nl{background:var(--oranje);} .flag-be{background:var(--be);} .flag-cw{background:var(--cw);}
+ .flag-us{background:var(--us);} .flag-ca{background:var(--ca);}
+ .flag-fr{background:var(--fr);} .flag-es{background:var(--es);} .flag-en{background:var(--en);}
+ .match.hl-NL{background:#fdeede;border-left:4px solid var(--oranje);}
+ .match.hl-BE{background:#fbe7eb;border-left:4px solid var(--be);}
+ .match.hl-CW{background:#e6effb;border-left:4px solid var(--cw);}
+ .match.hl-US{background:#ebecf7;border-left:4px solid var(--us);}
+ .match.hl-CA{background:#fbe8e6;border-left:4px solid var(--ca);}
+ .match.hl-FR{background:#e7eefa;border-left:4px solid var(--fr);}
+ .match.hl-ES{background:#f6efdd;border-left:4px solid var(--es);}
+ .match.hl-EN{background:#f3e7e9;border-left:4px solid var(--en);}
+ footer{margin-top:46px;border-top:2px solid var(--ink);padding-top:14px;font-size:12px;color:var(--muted);}
+ footer b{color:var(--ink);}
+ @media (max-width:560px){.match{grid-template-columns:84px 1fr;} .time .nl{font-size:20px;} .teams{font-size:15px;} .dnum{font-size:38px;}}
+ @media print{body{background:#fff;} .day-head{position:static;} .match:hover{background:transparent;} .wrap{max-width:none;padding:0;} .day{break-inside:avoid;}}
+</style></head>
+<body><div class="wrap">
+ <header class="mast">
+  <div class="kicker">FIFA Wereldkampioenschap · VS · Canada · Mexico</div>
+  <h1>WK <span class="yr">2026</span><br>Speelagenda</h1>
+  <p class="sub">Alle <b>104 wedstrijden</b>, dag voor dag, met aftraptijden in <b>Nederlandse tijd</b>. Vanaf 6 juli staat ook de tijd in <b>West-Canada (Vancouver)</b> erbij. Van de openingswedstrijd op <b>11 juni</b> tot de finale op <b>19 juli 2026</b>.</p>
+  <div class="legend">
+   <span>Uitgelicht:</span>
+   <span class="flag flag-nl">Oranje</span><span class="flag flag-be">België</span><span class="flag flag-cw">Curaçao</span><span class="flag flag-us">USA</span><span class="flag flag-ca">Canada</span><span class="flag flag-fr">Frankrijk</span><span class="flag flag-es">Spanje</span><span class="flag flag-en">Engeland</span>
+   <span class="note"><b>Tijden:</b> Nederlandse tijd (CEST). Nachtwedstrijden staan op de kalenderdag waarop ze in Nederland beginnen — een tijd als 06:00 op zondag is dus zondagochtend vroeg. De laatste groepsronde van elke poule wordt tegelijk afgewerkt.</span>
+   <span class="note pac"><b>Vancouver-tijd (vanaf 6 juli):</b> West-Canada zit op Pacific Time (PDT), 9 uur achter op Nederland. Staat de datum tussen haakjes, dan valt de wedstrijd daar op de vorige kalenderdag.</span>
+  </div>
+ </header>
+ 
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">11</span>
+          <span class="dmeta"><span class="wd">Donderdag</span><span class="mon">juni 2026</span></span></div>
+        <div class="chips"><span class="chip chip-groep">Groepsfase</span></div>
+        <div class="count">1 wedstrijd</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">21:00</span></div>
+          <div class="teams"><span class="home">Mexico</span><span class="vs">–</span><span class="away">Zuid-Afrika</span></div>
+          <div class="meta"><span class="label phase-groep">Groep A · Openingswedstrijd</span><span class="city">Mexico-Stad</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">12</span>
+          <span class="dmeta"><span class="wd">Vrijdag</span><span class="mon">juni 2026</span></span></div>
+        <div class="chips"><span class="chip chip-groep">Groepsfase</span></div>
+        <div class="count">2 wedstrijden</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">04:00</span></div>
+          <div class="teams"><span class="home">Zuid-Korea</span><span class="vs">–</span><span class="away">Tsjechië</span></div>
+          <div class="meta"><span class="label phase-groep">Groep A</span><span class="city">Guadalajara</span></div>
+        </div>
+        <div class="match hl-CA">
+          <div class="time"><span class="nl">21:00</span></div>
+          <div class="teams"><span class="home">Canada</span><span class="vs">–</span><span class="away">Bosnië-Herzegovina</span><span class="flag flag-ca">Canada</span></div>
+          <div class="meta"><span class="label phase-groep">Groep B</span><span class="city">Toronto</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">13</span>
+          <span class="dmeta"><span class="wd">Zaterdag</span><span class="mon">juni 2026</span></span></div>
+        <div class="chips"><span class="chip chip-groep">Groepsfase</span></div>
+        <div class="count">3 wedstrijden</div>
+      </div>
+      <div class="matches">
+        <div class="match hl-US">
+          <div class="time"><span class="nl">03:00</span></div>
+          <div class="teams"><span class="home">Verenigde Staten</span><span class="vs">–</span><span class="away">Paraguay</span><span class="flag flag-us">USA</span></div>
+          <div class="meta"><span class="label phase-groep">Groep D</span><span class="city">Los Angeles</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">06:00</span></div>
+          <div class="teams"><span class="home">Australië</span><span class="vs">–</span><span class="away">Turkije</span></div>
+          <div class="meta"><span class="label phase-groep">Groep D</span><span class="city">Vancouver</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">21:00</span></div>
+          <div class="teams"><span class="home">Qatar</span><span class="vs">–</span><span class="away">Zwitserland</span></div>
+          <div class="meta"><span class="label phase-groep">Groep B</span><span class="city">San Francisco</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">14</span>
+          <span class="dmeta"><span class="wd">Zondag</span><span class="mon">juni 2026</span></span></div>
+        <div class="chips"><span class="chip chip-groep">Groepsfase</span></div>
+        <div class="count">4 wedstrijden</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">00:00</span></div>
+          <div class="teams"><span class="home">Brazilië</span><span class="vs">–</span><span class="away">Marokko</span></div>
+          <div class="meta"><span class="label phase-groep">Groep C</span><span class="city">New York</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">03:00</span></div>
+          <div class="teams"><span class="home">Haïti</span><span class="vs">–</span><span class="away">Schotland</span></div>
+          <div class="meta"><span class="label phase-groep">Groep C</span><span class="city">Boston</span></div>
+        </div>
+        <div class="match hl-CW">
+          <div class="time"><span class="nl">19:00</span></div>
+          <div class="teams"><span class="home">Duitsland</span><span class="vs">–</span><span class="away">Curaçao</span><span class="flag flag-cw">Curaçao</span></div>
+          <div class="meta"><span class="label phase-groep">Groep E</span><span class="city">Houston</span></div>
+        </div>
+        <div class="match hl-NL">
+          <div class="time"><span class="nl">22:00</span></div>
+          <div class="teams"><span class="home">Nederland</span><span class="vs">–</span><span class="away">Japan</span><span class="flag flag-nl">Oranje</span></div>
+          <div class="meta"><span class="label phase-groep">Groep F</span><span class="city">Dallas</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">15</span>
+          <span class="dmeta"><span class="wd">Maandag</span><span class="mon">juni 2026</span></span></div>
+        <div class="chips"><span class="chip chip-groep">Groepsfase</span></div>
+        <div class="count">4 wedstrijden</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">01:00</span></div>
+          <div class="teams"><span class="home">Ivoorkust</span><span class="vs">–</span><span class="away">Ecuador</span></div>
+          <div class="meta"><span class="label phase-groep">Groep E</span><span class="city">Philadelphia</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">04:00</span></div>
+          <div class="teams"><span class="home">Zweden</span><span class="vs">–</span><span class="away">Tunesië</span></div>
+          <div class="meta"><span class="label phase-groep">Groep F</span><span class="city">Monterrey</span></div>
+        </div>
+        <div class="match hl-ES">
+          <div class="time"><span class="nl">18:00</span></div>
+          <div class="teams"><span class="home">Spanje</span><span class="vs">–</span><span class="away">Kaapverdië</span><span class="flag flag-es">Spanje</span></div>
+          <div class="meta"><span class="label phase-groep">Groep H</span><span class="city">Atlanta</span></div>
+        </div>
+        <div class="match hl-BE">
+          <div class="time"><span class="nl">21:00</span></div>
+          <div class="teams"><span class="home">België</span><span class="vs">–</span><span class="away">Egypte</span><span class="flag flag-be">België</span></div>
+          <div class="meta"><span class="label phase-groep">Groep G</span><span class="city">Seattle</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">16</span>
+          <span class="dmeta"><span class="wd">Dinsdag</span><span class="mon">juni 2026</span></span></div>
+        <div class="chips"><span class="chip chip-groep">Groepsfase</span></div>
+        <div class="count">3 wedstrijden</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">00:00</span></div>
+          <div class="teams"><span class="home">Saoedi-Arabië</span><span class="vs">–</span><span class="away">Uruguay</span></div>
+          <div class="meta"><span class="label phase-groep">Groep H</span><span class="city">Miami</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">03:00</span></div>
+          <div class="teams"><span class="home">Iran</span><span class="vs">–</span><span class="away">Nieuw-Zeeland</span></div>
+          <div class="meta"><span class="label phase-groep">Groep G</span><span class="city">Los Angeles</span></div>
+        </div>
+        <div class="match hl-FR">
+          <div class="time"><span class="nl">21:00</span></div>
+          <div class="teams"><span class="home">Frankrijk</span><span class="vs">–</span><span class="away">Senegal</span><span class="flag flag-fr">Frankrijk</span></div>
+          <div class="meta"><span class="label phase-groep">Groep I</span><span class="city">New York</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">17</span>
+          <span class="dmeta"><span class="wd">Woensdag</span><span class="mon">juni 2026</span></span></div>
+        <div class="chips"><span class="chip chip-groep">Groepsfase</span></div>
+        <div class="count">5 wedstrijden</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">00:00</span></div>
+          <div class="teams"><span class="home">Irak</span><span class="vs">–</span><span class="away">Noorwegen</span></div>
+          <div class="meta"><span class="label phase-groep">Groep I</span><span class="city">Boston</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">03:00</span></div>
+          <div class="teams"><span class="home">Argentinië</span><span class="vs">–</span><span class="away">Algerije</span></div>
+          <div class="meta"><span class="label phase-groep">Groep J</span><span class="city">Kansas City</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">06:00</span></div>
+          <div class="teams"><span class="home">Oostenrijk</span><span class="vs">–</span><span class="away">Jordanië</span></div>
+          <div class="meta"><span class="label phase-groep">Groep J</span><span class="city">San Francisco</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">19:00</span></div>
+          <div class="teams"><span class="home">Portugal</span><span class="vs">–</span><span class="away">DR Congo</span></div>
+          <div class="meta"><span class="label phase-groep">Groep K</span><span class="city">Houston</span></div>
+        </div>
+        <div class="match hl-EN">
+          <div class="time"><span class="nl">22:00</span></div>
+          <div class="teams"><span class="home">Engeland</span><span class="vs">–</span><span class="away">Kroatië</span><span class="flag flag-en">Engeland</span></div>
+          <div class="meta"><span class="label phase-groep">Groep L</span><span class="city">Dallas</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">18</span>
+          <span class="dmeta"><span class="wd">Donderdag</span><span class="mon">juni 2026</span></span></div>
+        <div class="chips"><span class="chip chip-groep">Groepsfase</span></div>
+        <div class="count">4 wedstrijden</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">01:00</span></div>
+          <div class="teams"><span class="home">Ghana</span><span class="vs">–</span><span class="away">Panama</span></div>
+          <div class="meta"><span class="label phase-groep">Groep L</span><span class="city">Toronto</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">04:00</span></div>
+          <div class="teams"><span class="home">Oezbekistan</span><span class="vs">–</span><span class="away">Colombia</span></div>
+          <div class="meta"><span class="label phase-groep">Groep K</span><span class="city">Mexico-Stad</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">18:00</span></div>
+          <div class="teams"><span class="home">Tsjechië</span><span class="vs">–</span><span class="away">Zuid-Afrika</span></div>
+          <div class="meta"><span class="label phase-groep">Groep A</span><span class="city">Atlanta</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">21:00</span></div>
+          <div class="teams"><span class="home">Zwitserland</span><span class="vs">–</span><span class="away">Bosnië-Herzegovina</span></div>
+          <div class="meta"><span class="label phase-groep">Groep B</span><span class="city">Los Angeles</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">19</span>
+          <span class="dmeta"><span class="wd">Vrijdag</span><span class="mon">juni 2026</span></span></div>
+        <div class="chips"><span class="chip chip-groep">Groepsfase</span></div>
+        <div class="count">3 wedstrijden</div>
+      </div>
+      <div class="matches">
+        <div class="match hl-CA">
+          <div class="time"><span class="nl">00:00</span></div>
+          <div class="teams"><span class="home">Canada</span><span class="vs">–</span><span class="away">Qatar</span><span class="flag flag-ca">Canada</span></div>
+          <div class="meta"><span class="label phase-groep">Groep B</span><span class="city">Vancouver</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">03:00</span></div>
+          <div class="teams"><span class="home">Mexico</span><span class="vs">–</span><span class="away">Zuid-Korea</span></div>
+          <div class="meta"><span class="label phase-groep">Groep A</span><span class="city">Guadalajara</span></div>
+        </div>
+        <div class="match hl-US">
+          <div class="time"><span class="nl">21:00</span></div>
+          <div class="teams"><span class="home">Verenigde Staten</span><span class="vs">–</span><span class="away">Australië</span><span class="flag flag-us">USA</span></div>
+          <div class="meta"><span class="label phase-groep">Groep D</span><span class="city">Seattle</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">20</span>
+          <span class="dmeta"><span class="wd">Zaterdag</span><span class="mon">juni 2026</span></span></div>
+        <div class="chips"><span class="chip chip-groep">Groepsfase</span></div>
+        <div class="count">5 wedstrijden</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">00:00</span></div>
+          <div class="teams"><span class="home">Schotland</span><span class="vs">–</span><span class="away">Marokko</span></div>
+          <div class="meta"><span class="label phase-groep">Groep C</span><span class="city">Boston</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">03:00</span></div>
+          <div class="teams"><span class="home">Brazilië</span><span class="vs">–</span><span class="away">Haïti</span></div>
+          <div class="meta"><span class="label phase-groep">Groep C</span><span class="city">Philadelphia</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">06:00</span></div>
+          <div class="teams"><span class="home">Turkije</span><span class="vs">–</span><span class="away">Paraguay</span></div>
+          <div class="meta"><span class="label phase-groep">Groep D</span><span class="city">San Francisco</span></div>
+        </div>
+        <div class="match hl-NL">
+          <div class="time"><span class="nl">19:00</span></div>
+          <div class="teams"><span class="home">Nederland</span><span class="vs">–</span><span class="away">Zweden</span><span class="flag flag-nl">Oranje</span></div>
+          <div class="meta"><span class="label phase-groep">Groep F</span><span class="city">Houston</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">22:00</span></div>
+          <div class="teams"><span class="home">Duitsland</span><span class="vs">–</span><span class="away">Ivoorkust</span></div>
+          <div class="meta"><span class="label phase-groep">Groep E</span><span class="city">Toronto</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">21</span>
+          <span class="dmeta"><span class="wd">Zondag</span><span class="mon">juni 2026</span></span></div>
+        <div class="chips"><span class="chip chip-groep">Groepsfase</span></div>
+        <div class="count">4 wedstrijden</div>
+      </div>
+      <div class="matches">
+        <div class="match hl-CW">
+          <div class="time"><span class="nl">02:00</span></div>
+          <div class="teams"><span class="home">Ecuador</span><span class="vs">–</span><span class="away">Curaçao</span><span class="flag flag-cw">Curaçao</span></div>
+          <div class="meta"><span class="label phase-groep">Groep E</span><span class="city">Kansas City</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">06:00</span></div>
+          <div class="teams"><span class="home">Tunesië</span><span class="vs">–</span><span class="away">Japan</span></div>
+          <div class="meta"><span class="label phase-groep">Groep F</span><span class="city">Monterrey</span></div>
+        </div>
+        <div class="match hl-ES">
+          <div class="time"><span class="nl">18:00</span></div>
+          <div class="teams"><span class="home">Spanje</span><span class="vs">–</span><span class="away">Saoedi-Arabië</span><span class="flag flag-es">Spanje</span></div>
+          <div class="meta"><span class="label phase-groep">Groep H</span><span class="city">Atlanta</span></div>
+        </div>
+        <div class="match hl-BE">
+          <div class="time"><span class="nl">21:00</span></div>
+          <div class="teams"><span class="home">België</span><span class="vs">–</span><span class="away">Iran</span><span class="flag flag-be">België</span></div>
+          <div class="meta"><span class="label phase-groep">Groep G</span><span class="city">Los Angeles</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">22</span>
+          <span class="dmeta"><span class="wd">Maandag</span><span class="mon">juni 2026</span></span></div>
+        <div class="chips"><span class="chip chip-groep">Groepsfase</span></div>
+        <div class="count">4 wedstrijden</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">00:00</span></div>
+          <div class="teams"><span class="home">Uruguay</span><span class="vs">–</span><span class="away">Kaapverdië</span></div>
+          <div class="meta"><span class="label phase-groep">Groep H</span><span class="city">Miami</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">03:00</span></div>
+          <div class="teams"><span class="home">Nieuw-Zeeland</span><span class="vs">–</span><span class="away">Egypte</span></div>
+          <div class="meta"><span class="label phase-groep">Groep G</span><span class="city">Vancouver</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">19:00</span></div>
+          <div class="teams"><span class="home">Argentinië</span><span class="vs">–</span><span class="away">Oostenrijk</span></div>
+          <div class="meta"><span class="label phase-groep">Groep J</span><span class="city">Dallas</span></div>
+        </div>
+        <div class="match hl-FR">
+          <div class="time"><span class="nl">23:00</span></div>
+          <div class="teams"><span class="home">Frankrijk</span><span class="vs">–</span><span class="away">Irak</span><span class="flag flag-fr">Frankrijk</span></div>
+          <div class="meta"><span class="label phase-groep">Groep I</span><span class="city">Philadelphia</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">23</span>
+          <span class="dmeta"><span class="wd">Dinsdag</span><span class="mon">juni 2026</span></span></div>
+        <div class="chips"><span class="chip chip-groep">Groepsfase</span></div>
+        <div class="count">4 wedstrijden</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">02:00</span></div>
+          <div class="teams"><span class="home">Noorwegen</span><span class="vs">–</span><span class="away">Senegal</span></div>
+          <div class="meta"><span class="label phase-groep">Groep I</span><span class="city">New York</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">05:00</span></div>
+          <div class="teams"><span class="home">Jordanië</span><span class="vs">–</span><span class="away">Algerije</span></div>
+          <div class="meta"><span class="label phase-groep">Groep J</span><span class="city">San Francisco</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">19:00</span></div>
+          <div class="teams"><span class="home">Portugal</span><span class="vs">–</span><span class="away">Oezbekistan</span></div>
+          <div class="meta"><span class="label phase-groep">Groep K</span><span class="city">Houston</span></div>
+        </div>
+        <div class="match hl-EN">
+          <div class="time"><span class="nl">22:00</span></div>
+          <div class="teams"><span class="home">Engeland</span><span class="vs">–</span><span class="away">Ghana</span><span class="flag flag-en">Engeland</span></div>
+          <div class="meta"><span class="label phase-groep">Groep L</span><span class="city">Boston</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">24</span>
+          <span class="dmeta"><span class="wd">Woensdag</span><span class="mon">juni 2026</span></span></div>
+        <div class="chips"><span class="chip chip-groep">Groepsfase</span></div>
+        <div class="count">4 wedstrijden</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">01:00</span></div>
+          <div class="teams"><span class="home">Panama</span><span class="vs">–</span><span class="away">Kroatië</span></div>
+          <div class="meta"><span class="label phase-groep">Groep L</span><span class="city">Toronto</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">04:00</span></div>
+          <div class="teams"><span class="home">Colombia</span><span class="vs">–</span><span class="away">DR Congo</span></div>
+          <div class="meta"><span class="label phase-groep">Groep K</span><span class="city">Guadalajara</span></div>
+        </div>
+        <div class="match hl-CA">
+          <div class="time"><span class="nl">21:00</span></div>
+          <div class="teams"><span class="home">Zwitserland</span><span class="vs">–</span><span class="away">Canada</span><span class="flag flag-ca">Canada</span></div>
+          <div class="meta"><span class="label phase-groep">Groep B</span><span class="city">Vancouver</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">21:00</span></div>
+          <div class="teams"><span class="home">Bosnië-Herzegovina</span><span class="vs">–</span><span class="away">Qatar</span></div>
+          <div class="meta"><span class="label phase-groep">Groep B</span><span class="city">Seattle</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">25</span>
+          <span class="dmeta"><span class="wd">Donderdag</span><span class="mon">juni 2026</span></span></div>
+        <div class="chips"><span class="chip chip-groep">Groepsfase</span></div>
+        <div class="count">6 wedstrijden</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">00:00</span></div>
+          <div class="teams"><span class="home">Schotland</span><span class="vs">–</span><span class="away">Brazilië</span></div>
+          <div class="meta"><span class="label phase-groep">Groep C</span><span class="city">Miami</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">00:00</span></div>
+          <div class="teams"><span class="home">Marokko</span><span class="vs">–</span><span class="away">Haïti</span></div>
+          <div class="meta"><span class="label phase-groep">Groep C</span><span class="city">Atlanta</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">03:00</span></div>
+          <div class="teams"><span class="home">Tsjechië</span><span class="vs">–</span><span class="away">Mexico</span></div>
+          <div class="meta"><span class="label phase-groep">Groep A</span><span class="city">Mexico-Stad</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">03:00</span></div>
+          <div class="teams"><span class="home">Zuid-Afrika</span><span class="vs">–</span><span class="away">Zuid-Korea</span></div>
+          <div class="meta"><span class="label phase-groep">Groep A</span><span class="city">Monterrey</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">22:00</span></div>
+          <div class="teams"><span class="home">Ecuador</span><span class="vs">–</span><span class="away">Duitsland</span></div>
+          <div class="meta"><span class="label phase-groep">Groep E</span><span class="city">New York</span></div>
+        </div>
+        <div class="match hl-CW">
+          <div class="time"><span class="nl">22:00</span></div>
+          <div class="teams"><span class="home">Curaçao</span><span class="vs">–</span><span class="away">Ivoorkust</span><span class="flag flag-cw">Curaçao</span></div>
+          <div class="meta"><span class="label phase-groep">Groep E</span><span class="city">Philadelphia</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">26</span>
+          <span class="dmeta"><span class="wd">Vrijdag</span><span class="mon">juni 2026</span></span></div>
+        <div class="chips"><span class="chip chip-groep">Groepsfase</span></div>
+        <div class="count">6 wedstrijden</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">01:00</span></div>
+          <div class="teams"><span class="home">Japan</span><span class="vs">–</span><span class="away">Zweden</span></div>
+          <div class="meta"><span class="label phase-groep">Groep F</span><span class="city">Dallas</span></div>
+        </div>
+        <div class="match hl-NL">
+          <div class="time"><span class="nl">01:00</span></div>
+          <div class="teams"><span class="home">Tunesië</span><span class="vs">–</span><span class="away">Nederland</span><span class="flag flag-nl">Oranje</span></div>
+          <div class="meta"><span class="label phase-groep">Groep F</span><span class="city">Kansas City</span></div>
+        </div>
+        <div class="match hl-US">
+          <div class="time"><span class="nl">04:00</span></div>
+          <div class="teams"><span class="home">Turkije</span><span class="vs">–</span><span class="away">Verenigde Staten</span><span class="flag flag-us">USA</span></div>
+          <div class="meta"><span class="label phase-groep">Groep D</span><span class="city">Los Angeles</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">04:00</span></div>
+          <div class="teams"><span class="home">Paraguay</span><span class="vs">–</span><span class="away">Australië</span></div>
+          <div class="meta"><span class="label phase-groep">Groep D</span><span class="city">San Francisco</span></div>
+        </div>
+        <div class="match hl-FR">
+          <div class="time"><span class="nl">21:00</span></div>
+          <div class="teams"><span class="home">Noorwegen</span><span class="vs">–</span><span class="away">Frankrijk</span><span class="flag flag-fr">Frankrijk</span></div>
+          <div class="meta"><span class="label phase-groep">Groep I</span><span class="city">Boston</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">21:00</span></div>
+          <div class="teams"><span class="home">Senegal</span><span class="vs">–</span><span class="away">Irak</span></div>
+          <div class="meta"><span class="label phase-groep">Groep I</span><span class="city">Toronto</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">27</span>
+          <span class="dmeta"><span class="wd">Zaterdag</span><span class="mon">juni 2026</span></span></div>
+        <div class="chips"><span class="chip chip-groep">Groepsfase</span></div>
+        <div class="count">6 wedstrijden</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">02:00</span></div>
+          <div class="teams"><span class="home">Kaapverdië</span><span class="vs">–</span><span class="away">Saoedi-Arabië</span></div>
+          <div class="meta"><span class="label phase-groep">Groep H</span><span class="city">Houston</span></div>
+        </div>
+        <div class="match hl-ES">
+          <div class="time"><span class="nl">02:00</span></div>
+          <div class="teams"><span class="home">Uruguay</span><span class="vs">–</span><span class="away">Spanje</span><span class="flag flag-es">Spanje</span></div>
+          <div class="meta"><span class="label phase-groep">Groep H</span><span class="city">Guadalajara</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">05:00</span></div>
+          <div class="teams"><span class="home">Egypte</span><span class="vs">–</span><span class="away">Iran</span></div>
+          <div class="meta"><span class="label phase-groep">Groep G</span><span class="city">Seattle</span></div>
+        </div>
+        <div class="match hl-BE">
+          <div class="time"><span class="nl">05:00</span></div>
+          <div class="teams"><span class="home">Nieuw-Zeeland</span><span class="vs">–</span><span class="away">België</span><span class="flag flag-be">België</span></div>
+          <div class="meta"><span class="label phase-groep">Groep G</span><span class="city">Vancouver</span></div>
+        </div>
+        <div class="match hl-EN">
+          <div class="time"><span class="nl">23:00</span></div>
+          <div class="teams"><span class="home">Panama</span><span class="vs">–</span><span class="away">Engeland</span><span class="flag flag-en">Engeland</span></div>
+          <div class="meta"><span class="label phase-groep">Groep L</span><span class="city">New York</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">23:00</span></div>
+          <div class="teams"><span class="home">Kroatië</span><span class="vs">–</span><span class="away">Ghana</span></div>
+          <div class="meta"><span class="label phase-groep">Groep L</span><span class="city">Philadelphia</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">28</span>
+          <span class="dmeta"><span class="wd">Zondag</span><span class="mon">juni 2026</span></span></div>
+        <div class="chips"><span class="chip chip-groep">Groepsfase</span><span class="chip chip-r32">Zestiende finales</span></div>
+        <div class="count">5 wedstrijden</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">01:30</span></div>
+          <div class="teams"><span class="home">Colombia</span><span class="vs">–</span><span class="away">Portugal</span></div>
+          <div class="meta"><span class="label phase-groep">Groep K</span><span class="city">Miami</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">01:30</span></div>
+          <div class="teams"><span class="home">DR Congo</span><span class="vs">–</span><span class="away">Oezbekistan</span></div>
+          <div class="meta"><span class="label phase-groep">Groep K</span><span class="city">Atlanta</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">04:00</span></div>
+          <div class="teams"><span class="home">Algerije</span><span class="vs">–</span><span class="away">Oostenrijk</span></div>
+          <div class="meta"><span class="label phase-groep">Groep J</span><span class="city">Kansas City</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">04:00</span></div>
+          <div class="teams"><span class="home">Jordanië</span><span class="vs">–</span><span class="away">Argentinië</span></div>
+          <div class="meta"><span class="label phase-groep">Groep J</span><span class="city">Dallas</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">21:00</span></div>
+          <div class="teams"><span class="home">Nr. 2 Groep A</span><span class="vs">–</span><span class="away">Nr. 2 Groep B</span></div>
+          <div class="meta"><span class="label phase-r32">Zestiende finale · #73</span><span class="city">Los Angeles</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">29</span>
+          <span class="dmeta"><span class="wd">Maandag</span><span class="mon">juni 2026</span></span></div>
+        <div class="chips"><span class="chip chip-r32">Zestiende finales</span></div>
+        <div class="count">2 wedstrijden</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">19:00</span></div>
+          <div class="teams"><span class="home">Nr. 1 Groep C</span><span class="vs">–</span><span class="away">Nr. 2 Groep F</span></div>
+          <div class="meta"><span class="label phase-r32">Zestiende finale · #76</span><span class="city">Houston</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">22:30</span></div>
+          <div class="teams"><span class="home">Nr. 1 Groep E</span><span class="vs">–</span><span class="away">Beste nr. 3 (A/B/C/D/F)</span></div>
+          <div class="meta"><span class="label phase-r32">Zestiende finale · #74</span><span class="city">Boston</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">30</span>
+          <span class="dmeta"><span class="wd">Dinsdag</span><span class="mon">juni 2026</span></span></div>
+        <div class="chips"><span class="chip chip-r32">Zestiende finales</span></div>
+        <div class="count">3 wedstrijden</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">03:00</span></div>
+          <div class="teams"><span class="home">Nr. 1 Groep F</span><span class="vs">–</span><span class="away">Nr. 2 Groep C</span></div>
+          <div class="meta"><span class="label phase-r32">Zestiende finale · #75</span><span class="city">Monterrey</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">19:00</span></div>
+          <div class="teams"><span class="home">Nr. 2 Groep E</span><span class="vs">–</span><span class="away">Nr. 2 Groep I</span></div>
+          <div class="meta"><span class="label phase-r32">Zestiende finale · #78</span><span class="city">Dallas</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">23:00</span></div>
+          <div class="teams"><span class="home">Nr. 1 Groep I</span><span class="vs">–</span><span class="away">Beste nr. 3 (C/D/F/G/H)</span></div>
+          <div class="meta"><span class="label phase-r32">Zestiende finale · #77</span><span class="city">New York</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">1</span>
+          <span class="dmeta"><span class="wd">Woensdag</span><span class="mon">juli 2026</span></span></div>
+        <div class="chips"><span class="chip chip-r32">Zestiende finales</span></div>
+        <div class="count">3 wedstrijden</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">03:00</span></div>
+          <div class="teams"><span class="home">Nr. 1 Groep A</span><span class="vs">–</span><span class="away">Beste nr. 3 (C/E/F/H/I)</span></div>
+          <div class="meta"><span class="label phase-r32">Zestiende finale · #79</span><span class="city">Mexico-Stad</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">18:00</span></div>
+          <div class="teams"><span class="home">Nr. 1 Groep L</span><span class="vs">–</span><span class="away">Beste nr. 3 (E/H/I/J/K)</span></div>
+          <div class="meta"><span class="label phase-r32">Zestiende finale · #80</span><span class="city">Atlanta</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">22:00</span></div>
+          <div class="teams"><span class="home">Nr. 1 Groep D</span><span class="vs">–</span><span class="away">Beste nr. 3 (B/E/F/I/J)</span></div>
+          <div class="meta"><span class="label phase-r32">Zestiende finale · #82</span><span class="city">San Francisco</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">2</span>
+          <span class="dmeta"><span class="wd">Donderdag</span><span class="mon">juli 2026</span></span></div>
+        <div class="chips"><span class="chip chip-r32">Zestiende finales</span></div>
+        <div class="count">2 wedstrijden</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">02:00</span></div>
+          <div class="teams"><span class="home">Nr. 1 Groep G</span><span class="vs">–</span><span class="away">Beste nr. 3 (A/E/H/I/J)</span></div>
+          <div class="meta"><span class="label phase-r32">Zestiende finale · #81</span><span class="city">Seattle</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">21:00</span></div>
+          <div class="teams"><span class="home">Nr. 1 Groep H</span><span class="vs">–</span><span class="away">Nr. 2 Groep J</span></div>
+          <div class="meta"><span class="label phase-r32">Zestiende finale · #84</span><span class="city">Los Angeles</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">3</span>
+          <span class="dmeta"><span class="wd">Vrijdag</span><span class="mon">juli 2026</span></span></div>
+        <div class="chips"><span class="chip chip-r32">Zestiende finales</span></div>
+        <div class="count">3 wedstrijden</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">01:00</span></div>
+          <div class="teams"><span class="home">Nr. 2 Groep K</span><span class="vs">–</span><span class="away">Nr. 2 Groep L</span></div>
+          <div class="meta"><span class="label phase-r32">Zestiende finale · #83</span><span class="city">Toronto</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">05:00</span></div>
+          <div class="teams"><span class="home">Nr. 1 Groep B</span><span class="vs">–</span><span class="away">Beste nr. 3 (E/F/G/I/J)</span></div>
+          <div class="meta"><span class="label phase-r32">Zestiende finale · #85</span><span class="city">Vancouver</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">20:00</span></div>
+          <div class="teams"><span class="home">Nr. 2 Groep D</span><span class="vs">–</span><span class="away">Nr. 2 Groep G</span></div>
+          <div class="meta"><span class="label phase-r32">Zestiende finale · #88</span><span class="city">Dallas</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">4</span>
+          <span class="dmeta"><span class="wd">Zaterdag</span><span class="mon">juli 2026</span></span></div>
+        <div class="chips"><span class="chip chip-r32">Zestiende finales</span><span class="chip chip-r16">Achtste finales</span></div>
+        <div class="count">4 wedstrijden</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">00:00</span></div>
+          <div class="teams"><span class="home">Nr. 1 Groep J</span><span class="vs">–</span><span class="away">Nr. 2 Groep H</span></div>
+          <div class="meta"><span class="label phase-r32">Zestiende finale · #86</span><span class="city">Miami</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">03:30</span></div>
+          <div class="teams"><span class="home">Nr. 1 Groep K</span><span class="vs">–</span><span class="away">Beste nr. 3 (D/E/I/J/L)</span></div>
+          <div class="meta"><span class="label phase-r32">Zestiende finale · #87</span><span class="city">Kansas City</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">19:00</span></div>
+          <div class="teams"><span class="home">Winnaar #73</span><span class="vs">–</span><span class="away">Winnaar #75</span></div>
+          <div class="meta"><span class="label phase-r16">Achtste finale · #90</span><span class="city">Houston</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">23:00</span></div>
+          <div class="teams"><span class="home">Winnaar #74</span><span class="vs">–</span><span class="away">Winnaar #77</span></div>
+          <div class="meta"><span class="label phase-r16">Achtste finale · #89</span><span class="city">Philadelphia</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">5</span>
+          <span class="dmeta"><span class="wd">Zondag</span><span class="mon">juli 2026</span></span></div>
+        <div class="chips"><span class="chip chip-r16">Achtste finales</span></div>
+        <div class="count">1 wedstrijd</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">22:00</span></div>
+          <div class="teams"><span class="home">Winnaar #76</span><span class="vs">–</span><span class="away">Winnaar #78</span></div>
+          <div class="meta"><span class="label phase-r16">Achtste finale · #91</span><span class="city">New York</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">6</span>
+          <span class="dmeta"><span class="wd">Maandag</span><span class="mon">juli 2026</span></span></div>
+        <div class="chips"><span class="chip chip-r16">Achtste finales</span></div>
+        <div class="count">2 wedstrijden</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">02:00</span><span class="vanc">17:00 Vancouver (5 juli)</span></div>
+          <div class="teams"><span class="home">Winnaar #79</span><span class="vs">–</span><span class="away">Winnaar #80</span></div>
+          <div class="meta"><span class="label phase-r16">Achtste finale · #92</span><span class="city">Mexico-Stad</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">21:00</span><span class="vanc">12:00 Vancouver</span></div>
+          <div class="teams"><span class="home">Winnaar #83</span><span class="vs">–</span><span class="away">Winnaar #84</span></div>
+          <div class="meta"><span class="label phase-r16">Achtste finale · #93</span><span class="city">Dallas</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">7</span>
+          <span class="dmeta"><span class="wd">Dinsdag</span><span class="mon">juli 2026</span></span></div>
+        <div class="chips"><span class="chip chip-r16">Achtste finales</span></div>
+        <div class="count">3 wedstrijden</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">02:00</span><span class="vanc">17:00 Vancouver (6 juli)</span></div>
+          <div class="teams"><span class="home">Winnaar #81</span><span class="vs">–</span><span class="away">Winnaar #82</span></div>
+          <div class="meta"><span class="label phase-r16">Achtste finale · #94</span><span class="city">Seattle</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">18:00</span><span class="vanc">09:00 Vancouver</span></div>
+          <div class="teams"><span class="home">Winnaar #86</span><span class="vs">–</span><span class="away">Winnaar #88</span></div>
+          <div class="meta"><span class="label phase-r16">Achtste finale · #95</span><span class="city">Atlanta</span></div>
+        </div>
+        <div class="match">
+          <div class="time"><span class="nl">22:00</span><span class="vanc">13:00 Vancouver</span></div>
+          <div class="teams"><span class="home">Winnaar #85</span><span class="vs">–</span><span class="away">Winnaar #87</span></div>
+          <div class="meta"><span class="label phase-r16">Achtste finale · #96</span><span class="city">Vancouver</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">9</span>
+          <span class="dmeta"><span class="wd">Donderdag</span><span class="mon">juli 2026</span></span></div>
+        <div class="chips"><span class="chip chip-qf">Kwartfinales</span></div>
+        <div class="count">1 wedstrijd</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">22:00</span><span class="vanc">13:00 Vancouver</span></div>
+          <div class="teams"><span class="home">Winnaar #89</span><span class="vs">–</span><span class="away">Winnaar #90</span></div>
+          <div class="meta"><span class="label phase-qf">Kwartfinale · #97</span><span class="city">Boston</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">10</span>
+          <span class="dmeta"><span class="wd">Vrijdag</span><span class="mon">juli 2026</span></span></div>
+        <div class="chips"><span class="chip chip-qf">Kwartfinales</span></div>
+        <div class="count">1 wedstrijd</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">21:00</span><span class="vanc">12:00 Vancouver</span></div>
+          <div class="teams"><span class="home">Winnaar #93</span><span class="vs">–</span><span class="away">Winnaar #94</span></div>
+          <div class="meta"><span class="label phase-qf">Kwartfinale · #98</span><span class="city">Los Angeles</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">11</span>
+          <span class="dmeta"><span class="wd">Zaterdag</span><span class="mon">juli 2026</span></span></div>
+        <div class="chips"><span class="chip chip-qf">Kwartfinales</span></div>
+        <div class="count">1 wedstrijd</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">23:00</span><span class="vanc">14:00 Vancouver</span></div>
+          <div class="teams"><span class="home">Winnaar #91</span><span class="vs">–</span><span class="away">Winnaar #92</span></div>
+          <div class="meta"><span class="label phase-qf">Kwartfinale · #99</span><span class="city">Miami</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">12</span>
+          <span class="dmeta"><span class="wd">Zondag</span><span class="mon">juli 2026</span></span></div>
+        <div class="chips"><span class="chip chip-qf">Kwartfinales</span></div>
+        <div class="count">1 wedstrijd</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">03:00</span><span class="vanc">18:00 Vancouver (11 juli)</span></div>
+          <div class="teams"><span class="home">Winnaar #95</span><span class="vs">–</span><span class="away">Winnaar #96</span></div>
+          <div class="meta"><span class="label phase-qf">Kwartfinale · #100</span><span class="city">Kansas City</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">14</span>
+          <span class="dmeta"><span class="wd">Dinsdag</span><span class="mon">juli 2026</span></span></div>
+        <div class="chips"><span class="chip chip-sf">Halve finales</span></div>
+        <div class="count">1 wedstrijd</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">21:00</span><span class="vanc">12:00 Vancouver</span></div>
+          <div class="teams"><span class="home">Winnaar #97</span><span class="vs">–</span><span class="away">Winnaar #98</span></div>
+          <div class="meta"><span class="label phase-sf">Halve finale · #101</span><span class="city">Dallas</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">15</span>
+          <span class="dmeta"><span class="wd">Woensdag</span><span class="mon">juli 2026</span></span></div>
+        <div class="chips"><span class="chip chip-sf">Halve finales</span></div>
+        <div class="count">1 wedstrijd</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">21:00</span><span class="vanc">12:00 Vancouver</span></div>
+          <div class="teams"><span class="home">Winnaar #99</span><span class="vs">–</span><span class="away">Winnaar #100</span></div>
+          <div class="meta"><span class="label phase-sf">Halve finale · #102</span><span class="city">Atlanta</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">18</span>
+          <span class="dmeta"><span class="wd">Zaterdag</span><span class="mon">juli 2026</span></span></div>
+        <div class="chips"><span class="chip chip-bronze">Troostfinale</span></div>
+        <div class="count">1 wedstrijd</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">23:00</span><span class="vanc">14:00 Vancouver</span></div>
+          <div class="teams"><span class="home">Verliezer #101</span><span class="vs">–</span><span class="away">Verliezer #102</span></div>
+          <div class="meta"><span class="label phase-bronze">Troostfinale (3e/4e plaats) · #103</span><span class="city">Miami</span></div>
+        </div></div>
+    </section>
+    <section class="day">
+      <div class="day-head">
+        <div class="date-block"><span class="dnum">19</span>
+          <span class="dmeta"><span class="wd">Zondag</span><span class="mon">juli 2026</span></span></div>
+        <div class="chips"><span class="chip chip-final">Finale</span></div>
+        <div class="count">1 wedstrijd</div>
+      </div>
+      <div class="matches">
+        <div class="match">
+          <div class="time"><span class="nl">21:00</span><span class="vanc">12:00 Vancouver</span></div>
+          <div class="teams"><span class="home">Winnaar #101</span><span class="vs">–</span><span class="away">Winnaar #102</span></div>
+          <div class="meta"><span class="label phase-final">FINALE · #104</span><span class="city">New York / New Jersey</span></div>
+        </div></div>
+    </section>
+ <footer>
+  <b>Bron &amp; controle:</b> alle NL-tijden zijn herleid uit de officiële ET-aftraptijden (NBC Sports / FOX / ESPN) via NL = ET + 6 uur, en gekruist met de FIFA-indeling. Hierbij zijn t.o.v. losse Nederlandse overzichten 8 fouten gecorrigeerd, vooral bij nachtwedstrijden die over middernacht heen gaan (o.a. Tunesië–Japan op 21 juni i.p.v. 20 juni, Turkije–Paraguay op 20 juni, Oostenrijk–Jordanië op 17 juni) en enkele aftraptijden (Tsjechië–Zuid-Afrika 18:00; Groep A laatste ronde 03:00; Uruguay–Kaapverdië 00:00; Colombia–DR Congo 04:00). Knock-outwedstrijden tonen hun officiële wedstrijdnummer (#73 t/m #104). Wijzigingen door FIFA voorbehouden.
+ </footer>
+</div></body></html>
